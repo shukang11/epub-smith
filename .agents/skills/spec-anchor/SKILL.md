@@ -3,8 +3,9 @@ name: spec-anchor
 description: >-
   Preview spec docs and HTML prototypes (spec-anchor CLI); annotation clipboard
   workflow for aligning docs, prototypes, and code. Installed via spec-anchor
-  skills install. Use ONLY when the user @spec-anchor or pastes a spec-anchor
-  annotations block and asks to process it. Not for passive activation.
+  skills install. Use ONLY when the user explicitly invokes this skill (Cursor
+  @spec-anchor, pi /skill:spec-anchor) or pastes a spec-anchor annotations
+  block and asks to process it. Not for passive activation.
 ---
 
 # spec-anchor
@@ -15,7 +16,7 @@ description: >-
 
 | 加载 | 不加载 |
 |------|--------|
-| 用户 **@spec-anchor** | 普通写代码 / 改文档 |
+| 用户**显式加载**本 skill（Cursor：`@spec-anchor`；pi：`/skill:spec-anchor`） | 普通写代码 / 改文档 |
 | 用户粘贴 `# spec-anchor annotations` 并要求处理 | 仅提到「文档」但未给标注块 |
 | 用户明确「按 spec-anchor 标注处理」 | |
 
@@ -76,12 +77,13 @@ spec-anchor hash site.config.yaml
 
 用户从预览「复制选中」后粘贴。含：意图说明、定位指引、**enriched JSON**（存储字段 + `hints` 展开）。
 
-详见 [annotation-workflow.md](references/annotation-workflow.md)。**无** `annotations export` CLI。
+详见 [annotation-workflow.md](references/annotation-workflow.md)。读取靠粘贴；复制成功后标注已从浏览器会话移除，不必写回仓库。
 
-要点：按 `content` 理解作者意图；`sourcePath` = 标注位置；定位看 `hints`；完整工作流请用户 @spec-anchor。
+要点：按 `content` 理解作者意图；`sourcePath` = 标注位置；定位看 `hints`；完整工作流请用户显式加载本 skill。
 
 ## 详细参考
 
 - [path-setup.md](references/path-setup.md)
 - [annotation-workflow.md](references/annotation-workflow.md)
 - [agent-integration.md](references/agent-integration.md)
+- [evolution-principles.md](references/evolution-principles.md) — 项目演进的七条原则（周期审查的评分标准）
