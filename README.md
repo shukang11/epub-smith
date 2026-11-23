@@ -15,6 +15,7 @@ A predictable, explainable, and reusable TXT to EPUB CLI tool written in Rust.
 - **Debugging Tools**: Dry run mode, chapter outline preview, and detailed performance analysis
 - **Custom Styling**: Support for custom CSS styles
 - **Default Cover Generation**: Generate a default book cover offline via `--cover auto` (SVG template rendered to PNG, no network or AI model required)
+- **Optional AI Cover Script**: `scripts/generate-cover.sh` writes a cover through an external image API; it is a repository helper, not part of the CLI, and needs an API key (see the script header)
 - **EPUB Validation**: Optional integration with epubcheck for validation
 - **Multiple Input Files**: Merge multiple TXT files into a single EPUB book
 - **STDIN Support**: Read input from standard input for pipeline workflows

@@ -15,25 +15,11 @@ EpubSmith 是一个 Rust 编写的 TXT → EPUB 命令行工具：输入纯文�
 ## 2. 组成
 
 ```text
-src/
-├── cli.rs             # 子命令与参数解析（clap）
-├── config.rs          # 配置与规则文件加载
-├── models.rs          # 核心数据模型 + 内置默认规则
-├── parser/            # 编码探测 + 章节解析
-│   ├── encoding.rs
-│   └── chapter.rs
-├── cover.rs           # 封面生成（SVG 模板 → resvg 栅格化 PNG）
-├── doctor.rs          # 章节质量诊断与建议
-├── renderer/          # Book → XHTML（章节/导航/封面页）
-├── packager.rs        # XHTML + CSS → EPUB（ZIP）
-├── export.rs          # template export 导出模板/样式/封面
-├── output.rs          # 输出格式化与显示
-├── utils/             # coherence / html / number 工具
-├── templates/         # Tera 模板（chapter/nav/toc.ncx/cover/opf）
-└── resources/css/     # 默认样式表 default.css
+CLI / 配置 → 解析 → Book 数据模型 → 渲染 → 打包
+                 ↘ 诊断、预览、快照与模板导出
 ```
 
-边界约定：parser 只管解析、renderer 只管渲染、packager 只管打包，模块间通过 `models.rs` 的 Book 结构传递数据，不互相调用业务逻辑。
+稳定边界只有六类：命令入口与配置、文本解析、Book 数据模型、EPUB 渲染、EPUB 打包，以及诊断/预览/快照/模板导出等辅助入口。解析、渲染和打包各自负责本阶段，通过 Book 结构传递数据，不跨层调用业务逻辑。
 
 ## 3. 主链路
 
@@ -59,7 +45,7 @@ sequenceDiagram
     CLI->>CLI: --check 时调用 epubcheck
 ```
 
-`preview`（outline/dry-run）与 `snapshot save` 复用解析链路，在渲染前结束；`snapshot load` 与 `template export` 从各自入口进入渲染/导出，不经解析。
+`preview`、`snapshot` 与 `template export` 是复用主链路阶段的辅助入口，具体行为分别见 [cli](./topics/cli/)、[rules](./topics/rules/) 和 [styling](./topics/styling/)。
 
 ## 4. 新行为挂哪
 
